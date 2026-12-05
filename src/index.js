@@ -9,6 +9,7 @@ fetch(`${API_URL}/posts`)
 })
 .then((posts) => {
       showPosts(posts);
+      console.log(posts)
 })
 .catch((error) => {
     console.log(error)
@@ -16,7 +17,13 @@ fetch(`${API_URL}/posts`)
 
 
 function showPosts(posts){
-        posts.forEach(post => {
+        let currentPage = 1;
+        const pageSize = 10;
+        const totalPage = Math.ceil(posts.length / pageSize);
+        const startIndex = (currentPage - 1) * pageSize;
+        const endIndex = startIndex + pageSize;
+        const elements = posts.slice(startIndex, endIndex); 
+        elements.forEach(post => {
                const tr = document.createElement("tr");
                tr.innerHTML = `
                         <td>${post.userId}</td>
